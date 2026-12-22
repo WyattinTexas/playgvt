@@ -1,1 +1,1 @@
-window.__BENCH_STAMP={"cv":"40.27","md5":"ccea84f110c4cd1f1d10da09dda0ef55","sha":"559bf578620","at":"2026-12-22T10:33:20Z","src":"playgvt","pre":"101efa8848","js":"1dc9a8540d","bench":3,"distMd5":"83a55446c19c5808881d2a001114aecc"};
+window.__BENCH_STAMP={"cv":"40.28","md5":"1ee5aa288874d2350777053b5ad5f1e3","sha":"819e9f41f2e","at":"2026-12-22T11:18:45Z","src":"playgvt","pre":"101efa8848","js":"1dc9a8540d","bench":3,"distMd5":"0a7df69bbd542fc2077bc12ab5d9d9b4"};
