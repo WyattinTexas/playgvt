@@ -5,25 +5,27 @@
 <title>GVT War Room · the campaign, level by level</title>
 <style>
 .viz-root { color-scheme: light; --surface-1: #ffffff; --surface-2: #f5f5f4; --line: #e4e4e2; --text-primary: #191919; --text-secondary: #5f5f5f;
-  --series-1: #257de0; --neutral: #a9a9a6; --critical: #dc3c3d; --good: #0aac23; --warning: #fbb315; }
+  --series-1: #257de0; --series-2: #f47230; --neutral: #a9a9a6; --critical: #dc3c3d; --good: #0aac23; --warning: #fbb315; }
 @media (prefers-color-scheme: dark) { .viz-root { color-scheme: dark; --surface-1: #191919; --surface-2: #242424; --line: #383838; --text-primary: #efefef; --text-secondary: #a3a3a3;
-  --series-1: #338ced; --neutral: #6f6f6c; --critical: #eb6263; --good: #0aac23; --warning: #fbb315; } }
+  --series-1: #338ced; --series-2: #e76624; --neutral: #6f6f6c; --critical: #eb6263; --good: #0aac23; --warning: #fbb315; } }
 html, body { margin: 0; background: #fff; }
 @media (prefers-color-scheme: dark) { html, body { background: #191919; } }
 .viz-root { background: var(--surface-1); color: var(--text-primary); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; min-height: 100dvh;
   padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); box-sizing: border-box; }
-.wrap { max-width: 1180px; margin: 0 auto; }
+.wrap { max-width: 1240px; margin: 0 auto; }
 a { color: var(--series-1); }
 .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; }
 h1 { font-size: clamp(26px, 5vw, 38px); line-height: 1.12; margin: 6px 0 10px; }
 h2 { font-size: 20px; margin: 0 0 4px; }
 p { margin: 0 0 10px; } .sub { color: var(--text-secondary); max-width: 76ch; }
 .nav { font-size: 15px; margin: 0 0 4px; }
-.seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; align-items: center; }
+.seg .seglabel { color: var(--text-secondary); font-size: 15px; margin-right: 2px; }
 .seg button, button.more { font: inherit; font-weight: 650; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-1); color: var(--text-primary); cursor: pointer; min-height: 44px; }
+.seg button small { font-size: 14px; font-weight: 600; opacity: .72; margin-left: 6px; }
 .seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
-.seg button:focus-visible, .row:focus-visible, button.more:focus-visible { outline: 3px solid var(--series-1); outline-offset: 2px; }
-.viewnote { color: var(--text-secondary); font-size: 15px; margin: 0 0 14px; }
+.seg button:focus-visible, .row:focus-visible, button.more:focus-visible, tr.pickable:focus-visible { outline: 3px solid var(--series-1); outline-offset: 2px; }
+.viewnote { color: var(--text-secondary); font-size: 15px; margin: 0 0 14px; max-width: 96ch; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0 20px; }
 .kpi { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; }
 .kpi .l { font-size: 14px; color: var(--text-secondary); } .kpi .v { font-size: 34px; font-weight: 750; line-height: 1.1; } .kpi .s { font-size: 14px; color: var(--text-secondary); }
@@ -31,20 +33,39 @@ p { margin: 0 0 10px; } .sub { color: var(--text-secondary); max-width: 76ch; }
 .count { color: var(--text-secondary); font-size: 15px; margin: 0 0 12px; max-width: 76ch; }
 .funnel { list-style: none; margin: 0; padding: 0; }
 .row { padding: 7px 6px; border-top: 1px solid var(--line); cursor: pointer; border-radius: 6px; }
-.row:first-child { border-top: 0; cursor: default; }
+.row.open { border-top: 0; cursor: default; }
 .row.on { background: var(--surface-2); }
 .row .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .row .name { font-weight: 650; font-size: 16px; } .row .share { color: var(--text-secondary); font-size: 14px; white-space: nowrap; }
 .bar { display: flex; align-items: center; gap: 8px; min-height: 20px; margin-top: 3px; }
 .bar i { display: block; height: 18px; border-radius: 0 4px 4px 0; min-width: 2px; flex: none; background: var(--series-1); }
+.cc .bar i { background: var(--series-2); }
 .bar b { font-weight: 700; font-size: 16px; white-space: nowrap; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--series-1); margin-right: 8px; }
+.dot.cc { background: var(--series-2); }
 .drop { font-size: 14px; color: var(--text-secondary); }
 .drop.steep { color: var(--text-primary); font-weight: 700; } .drop.steep::before { content: "\25BC"; color: var(--critical); margin-right: 6px; }
 .empty { background: var(--surface-2); border-radius: 10px; padding: 14px; color: var(--text-secondary); }
 table { border-collapse: collapse; width: 100%; font-size: 15px; } th, td { text-align: right; padding: 8px 8px; border-top: 1px solid var(--line); white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; } thead th { border-top: 0; color: var(--text-secondary); font-weight: 650; font-size: 14px; vertical-align: bottom; white-space: normal; }
 tr.steep td { font-weight: 700; } td.z { color: var(--text-secondary); }
+td.l, th.l { text-align: left; }
+tr.pickable { cursor: pointer; } tr.pickable.on td { background: var(--surface-2); font-weight: 700; }
 .scroll { overflow-x: auto; }
+/* MODEL C BESIDE MODEL B: one grid, filled a column at a time, so a level's two rows share one height and stand side by side; one column under the other on a phone */
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: column; column-gap: 18px; margin: 0 0 18px; }
+.duo > .cell { border-left: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0 16px; min-width: 0; }
+.duo > .cell.first { border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; padding-top: 16px; }
+.duo > .cell.last { border-bottom: 1px solid var(--line); border-radius: 0 0 14px 14px; padding-bottom: 12px; }
+.duo .head { display: flex; flex-direction: column; height: 100%; } .duo .head .kpis { margin-top: auto; padding-top: 10px; }   /* the two heads share one height: the tiles stand on one line */
+.duo .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.duo .kpi { padding: 10px 12px; } .duo .kpi .v { font-size: 26px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin: 0 0 18px; } .pair > .card { margin: 0; min-width: 0; }
+.pair table { font-size: 14px; } .pair th, .pair td { padding: 7px 5px; }
+.lede { margin: 0 0 10px; } .lede h2 { margin: 0 0 2px; }
+.glance { max-width: 640px; } .glance table { font-size: 16px; } .glance td:first-child { font-weight: 650; } .glance thead th { font-size: 15px; color: var(--text-primary); }
+@media (max-width: 880px) { .duo { display: block; } .duo > .cell.last { margin-bottom: 18px; } .pair { grid-template-columns: minmax(0, 1fr); }
+  .seg { gap: 6px; margin: 10px 0 2px; } .seg button { padding: 8px 12px; font-size: 16px; } }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--text-secondary); margin: 0 0 12px; }
 .dev { border-top: 1px solid var(--line); padding: 12px 0; } .dev:first-of-type { border-top: 0; }
 .dev .t { font-weight: 700; font-size: 16px; } .dev .m { color: var(--text-secondary); font-size: 14px; margin: 0 0 8px; }
@@ -65,8 +86,9 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
 <h1>Level by level</h1>
 <p class="nav" id="nav"><a href="../">The War Room</a> · <a href="../swap/">Before and after Model B</a></p>
 <p class="sub" id="lead"></p>
-<div class="seg" id="segG" role="group" aria-label="Which players"><button type="button" data-g="afterB" aria-pressed="true">Model B (after the swap)</button><button type="button" data-g="before" aria-pressed="false">Before the swap</button><button type="button" data-g="all" aria-pressed="false">Everyone</button></div>
+<div class="seg" id="segG" role="group" aria-label="Which players"><button type="button" data-g="cb" aria-pressed="true">Model C beside Model B</button><button type="button" data-g="c" aria-pressed="false">Model C</button><button type="button" data-g="b" aria-pressed="false">Model B</button><button type="button" data-g="afterB" aria-pressed="false">After the swap (B and C together)</button><button type="button" data-g="before" aria-pressed="false">Before the swap</button><button type="button" data-g="all" aria-pressed="false">Everyone</button></div>
 <div class="seg" id="segE" role="group" aria-label="Since when"><button type="button" data-v="ads" aria-pressed="true">Since the ads started (Dec 19)</button><button type="button" data-v="all" aria-pressed="false">Everything since launch (Nov 25)</button></div>
+<div class="seg" id="segD" role="group" aria-label="First met on which day" hidden></div>
 <p class="viewnote" id="state" role="status" aria-live="polite"></p>
 <p class="viewnote" id="viewnote"></p>
 <div id="app"></div>
@@ -76,16 +98,23 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
 <script>
 (function () {
   'use strict';
-  var RAW = JSON.parse(document.getElementById('data').textContent), D = {}, era = 'ads', grp = 'afterB', pick = 0, allLv = false, allDev = false;
+  var RAW = JSON.parse(document.getElementById('data').textContent), D = {}, era = 'ads', grp = 'cb', day = '', pick = null, allLv = false, allDev = false;
+  var MODEL_C_AT = '2026-12-26T06:46:05Z', C_T = Date.parse(MODEL_C_AT) / 1000;   // THE MODEL C MOMENT, laid by look_lbl.py (the one place that holds it): a device first met at or after it is Model C
   var LV_SHOWN = 30, DEV_SHOWN = 40;
   var $ = function (id) { return document.getElementById(id); };
   var h = function (tag, attrs, kids) { var e = document.createElement(tag); for (var k in (attrs || {})) { if (k === 'text') e.textContent = attrs[k]; else if (k === 'html') e.innerHTML = attrs[k]; else e.setAttribute(k, attrs[k]); } (kids || []).forEach(function (c) { if (c) e.appendChild(c); }); return e; };
   var pct = function (a, b) { return b ? Math.round(a * 100 / b) + '%' : 'n/a'; };
   var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
-  var when = function (ms) { try { return new Date(ms).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' EST'; } catch (e) { return String(ms); } };
+  var tidy = function (s) { return String(s).replace(/[\u202f\u00a0]/g, ' '); };   // a browser may put a narrow space before AM / PM: one plain space everywhere
+  var when = function (ms) { try { return tidy(new Date(ms).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + ' EST'; } catch (e) { return String(ms); } };
+  var hourOf = function (ms) { try { return tidy(new Date(ms).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })) + ' EST'; } catch (e) { return ''; } };
+  var NYF = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+  var dayOf = function (sec) { var o = {}; NYF.formatToParts(new Date(sec * 1000)).forEach(function (p) { o[p.type] = p.value; }); return o.year + '-' + o.month + '-' + o.day; };   // the day on Eastern time (his clock), YYYY-MM-DD
+  var dayName = function (s) { return tidy(new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10), 12)).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'numeric', day: 'numeric' })); };
   var clock = function (s) { s = Math.max(0, s | 0); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
   var median = function (a) { if (!a.length) return null; a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2); };
-  var GROUP = { afterB: 'Model B, after the swap', before: 'Before the swap', all: 'Everyone' };
+  var GROUP = { cb: 'Model C beside Model B', c: 'Model C', b: 'Model B', afterB: 'After the swap, Model B and C together', before: 'Before the swap', all: 'Everyone' };
+  var CO = { c: 'Model C', b: 'Model B' };
   var MODE = { opener: 'Tutorial match', elite: 'Elite campaign', third: 'Third campaign', park: 'Park', raid: 'Raid', rival: 'Rival', survival: 'Survival', bf: 'Battlefields', bfbig: 'Battlefields', rk: 'Ranked', away: 'Away battle', gauntlet: 'Gauntlet', globe: 'Globe', desert: 'Desert', coopcamp: 'Co-op campaign', invasion: 'Invasion', partyraid: 'Party raid' };
   var SCREEN = { title: 'the title', intro: 'the film', opener: 'the tutorial match', tour: "Sarge's tour", menu: 'the menu', battle: 'the middle of a battle', win: 'a win screen', lose: 'a loss screen', ad: 'an ad', shop: 'the shop', pitch: 'an offer', picker: 'the level picker' };
   var PLAT = { ios: 'iPhone', android: 'Android', web: 'Web' };
@@ -95,10 +124,17 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
   function hideTip() { tip.hidden = true; }
 
   // ── the file, read into devices: each with its sessions in order and its tries on every campaign level ──
+  function daysFrom(a, b) {   // every day of Eastern time from the day of moment a to the day of moment b (milliseconds)
+    var out = []; if (!(a > 0) || !(b >= a)) return out;
+    var x = dayOf(a / 1000), end = dayOf(b / 1000), t = Date.UTC(+x.slice(0, 4), +x.slice(5, 7) - 1, +x.slice(8, 10));
+    for (var i = 0; i < 400; i++) { var s = new Date(t + i * 864e5).toISOString().slice(0, 10); out.push(s); if (s >= end) break; }
+    return out;
+  }
   function prep(j) {
     var today = Math.round((Date.parse(j.asOf + 'T00:00:00Z') - Date.parse(j.day0 + 'T00:00:00Z')) / 864e5);
     var devs = (j.players || []).map(function (p) {
-      return { camp: Math.max(0, p.camp | 0), sw: p.sw ? 1 : 0, mb: p.mb, team: !!p.team, plat: p.plat || '', first: p.first || 0, inst: p.inst | 0, tz: (typeof p.tz === 'number') ? p.tz : null, cv0: p.cv0 || '', S: [], tries: {}, other: 0 };
+      var first = p.first || 0;
+      return { camp: Math.max(0, p.camp | 0), sw: p.sw ? 1 : 0, mb: p.mb, team: !!p.team, plat: p.plat || '', first: first, day: first ? dayOf(first) : '', inst: p.inst | 0, tz: (typeof p.tz === 'number') ? p.tz : null, cv0: p.cv0 || '', S: [], tries: {}, other: 0 };
     });
     (j.sessions || []).forEach(function (s, n) {
       var d = devs[s.p]; if (!d) return;
@@ -110,12 +146,16 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
       d.last = d.S.length ? d.S[d.S.length - 1].d : d.inst; d.ago = Math.max(0, today - d.last); d.end = d.S.length ? d.S[d.S.length - 1].end : 'unknown';
       d.S.forEach(function (s) { s.b.forEach(function (b) { if (b.k === 'camp' && b.lv >= 1) (d.tries[b.lv] = d.tries[b.lv] || []).push({ o: b.o, s: b.s, est: !s.ev }); else if (b.k !== 'camp') d.other++; }); });
     });
-    return { asOf: j.asOf, day0: j.day0, built: (j.hq || {}).built, swapAt: ((j.hq || {}).swap || {}).at, client: ((j.hq || {}).swap || {}).client, devs: devs.filter(function (d) { return !d.team; }), team: devs.filter(function (d) { return d.team; }).length };
+    var hq = j.hq || {}, swapAt = (hq.swap || {}).at;
+    return { asOf: j.asOf, day0: j.day0, built: hq.built, swapAt: swapAt, client: (hq.swap || {}).client, devs: devs.filter(function (d) { return !d.team; }), team: devs.filter(function (d) { return d.team; }).length,
+      days: daysFrom(Date.parse(swapAt), Date.parse(hq.built) || Date.parse(j.asOf + 'T23:59:59Z')) };
   }
-  function inGroup(d, g) { return g === 'afterB' ? (d.sw === 1 && d.mb === 1) : g === 'before' ? !d.sw : true; }
-  function model(V, g) {
-    var devs = V.devs.filter(function (d) { return inGroup(d, g); }), n = devs.length, maxC = 0;
-    devs.forEach(function (d) { if (d.camp > maxC) maxC = d.camp; });
+  // the cohort of a device: c Model C, b Model B, '' neither (first met before the swap, or after it with no Model B stamp). The stamp is one for both: the clock tells them apart.
+  function coOf(d) { return (d.sw === 1 && d.mb === 1) ? (d.first >= C_T ? 'c' : 'b') : ''; }
+  function inGroup(d, g) { var co = coOf(d); return g === 'c' ? co === 'c' : g === 'b' ? co === 'b' : (g === 'afterB' || g === 'cb') ? co !== '' : g === 'before' ? !d.sw : true; }
+  function model(V, g, dy) {
+    var devs = V.devs.filter(function (d) { return inGroup(d, g) && (!dy || d.day === dy); }), n = devs.length, maxC = 0, cv = {};
+    devs.forEach(function (d) { if (d.camp > maxC) maxC = d.camp; cv[d.cv0] = (cv[d.cv0] || 0) + 1; });
     var N = maxC + 1, L = [];
     for (var lv = 1; lv <= N; lv++) L.push({ lv: lv, at: 0, won: 0, stop: [], lost: 0, left: 0, never: 0, ahead: 0, fresh: 0, tried: 0, tries: 0, w: 0, l: 0, r: 0, first: 0, winS: [] });
     devs.forEach(function (d) {
@@ -133,7 +173,7 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
     });
     var steep = null;   // after Level 1: the level that stops the most devices (then the bigger share, then the earlier level)
     L.forEach(function (R) { if (R.lv < 2 || !R.stop.length) return; if (!steep || R.stop.length > steep.stop.length || (R.stop.length === steep.stop.length && R.stop.length * steep.at > steep.stop.length * R.at)) steep = R; });
-    return { n: n, devs: devs, L: L, maxC: maxC, steep: steep };
+    return { g: g, n: n, devs: devs, L: L, maxC: maxC, steep: steep, cv: cv };
   }
   function stopWords(R) {
     var a = [];
@@ -142,6 +182,11 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
     if (R.never) a.push(R.never + ' never started it');
     if (R.ahead) a.push(R.ahead + ' won it by the game\'s own report (HQ\'s count is behind)');
     return a.join(' · ');
+  }
+  function verWords(cv) {   // the game versions a group's devices first opened, oldest first: v40.64 (3), v40.69 (4)
+    var key = function (k) { var a = String(k).split('.'); return [parseInt(a[0], 10) || 0, parseInt(a[1], 10) || 0]; };
+    var ks = Object.keys(cv).sort(function (a, b) { if (!a !== !b) return a ? -1 : 1; var x = key(a), y = key(b); return x[0] - y[0] || x[1] - y[1] || (a < b ? -1 : a > b ? 1 : 0); });
+    return ks.map(function (k) { return (k ? 'v' + k : 'not known') + ' (' + cv[k] + ')'; }).join(', ');
   }
   function chipsOf(d) {
     var strip = h('div', { class: 'strip' }), d0 = d.S.length ? d.S[0].d : 0, lastDay = null, run = null, idle = null;
@@ -169,73 +214,157 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
   }
   function seen(d) { return d.ago === 0 ? 'today' : d.ago === 1 ? 'yesterday' : d.ago + ' days ago'; }
   function devCard(d) {
-    var next = d.camp + 1, t = d.tries[next] || [];
+    var next = d.camp + 1, t = d.tries[next] || [], co = coOf(d);
     var title = d.camp ? 'Won Level ' + d.camp + ' · stopped at Level ' + next : 'Never won Level 1';
     var why = !t.length ? 'never started Level ' + next : t.length + (t.length === 1 ? ' try' : ' tries') + ' at Level ' + next + ', the last one ' + (t[t.length - 1].o === 'l' ? 'lost' : t[t.length - 1].o === 'w' ? 'won' : 'left');
-    var meta = [PLAT[d.plat] || 'Device', d.first ? 'first met ' + when(d.first * 1000) : '', d.mb === 1 ? 'Model B' : d.mb === 0 ? 'the flow of before (kept by the dial)' : (d.sw ? 'no model stamp' : 'the flow of before'), d.cv0 ? 'game v' + d.cv0 : '',
+    var stamp = co ? '' : d.mb === 1 ? 'a Model B stamp on a device met before the swap' : d.mb === 0 ? 'the flow of before (kept by the dial)' : (d.sw ? 'no model stamp' : 'the flow of before');
+    var meta = [PLAT[d.plat] || 'Device', d.first ? 'first met ' + when(d.first * 1000) : '', stamp, d.cv0 ? 'game v' + d.cv0 : '',
       why, 'last seen ' + seen(d) + (d.ago <= 1 ? ' (may be back)' : ''), SCREEN[d.end] ? 'closed the game on ' + SCREEN[d.end] : '', d.other ? plural(d.other, 'battle', 'battles') + ' outside the campaign' : ''].filter(Boolean).join(' · ');
-    return h('div', { class: 'dev' }, [h('div', { class: 't', text: title }), h('p', { class: 'm', text: meta }), chipsOf(d)]);
+    return h('div', { class: 'dev', 'data-co': co }, [h('div', { class: 't' }, [co ? h('span', { class: 'dot' + (co === 'c' ? ' cc' : '') }) : null, document.createTextNode((co ? CO[co] + ' · ' : '') + title)]), h('p', { class: 'm', text: meta }), chipsOf(d)]);
   }
-  function render() {
-    var V = D[era], app = $('app'); app.innerHTML = ''; hideTip();
-    var M = model(V, grp), L = M.L, n = M.n;
-    $('lead').textContent = 'Every campaign level, one by one: how many devices won it, how many stopped at it, and what each device did on the way. Numbers as of ' + when(Date.parse(V.built)) + '.';
-    $('viewnote').textContent = GROUP[grp] + ': ' + plural(n, 'device', 'devices') + ' first met from ' + V.day0 + ' to ' + V.asOf + ' (UTC days)' + (grp === 'afterB' ? ', after Model B went live ' + when(Date.parse(V.swapAt)) : '') + '. Our own devices are left out.';
-    Array.prototype.forEach.call(document.querySelectorAll('#segG button'), function (bt) { bt.setAttribute('aria-pressed', String(bt.getAttribute('data-g') === grp)); });
-    Array.prototype.forEach.call(document.querySelectorAll('#segE button'), function (bt) { bt.setAttribute('aria-pressed', String(bt.getAttribute('data-v') === era)); });
-    if (!n) { app.appendChild(h('div', { class: 'empty', text: 'No device in this group yet. Pick another group above.' })); return; }
-    var k = h('div', { class: 'kpis' });
-    var kpi = function (l, v, s) { return h('div', { class: 'kpi' }, [h('div', { class: 'l', text: l }), h('div', { class: 'v', text: String(v) }), h('div', { class: 's', text: s })]); };
-    k.appendChild(kpi('Devices', n, GROUP[grp]));
+  var kpi = function (l, v, s) { return h('div', { class: 'kpi' }, [h('div', { class: 'l', text: l }), h('div', { class: 'v', text: String(v) }), h('div', { class: 's', text: s })]); };
+  function kpisOf(M, label) {
+    var k = h('div', { class: 'kpis' }), L = M.L, n = M.n;
+    k.appendChild(kpi('Devices', n, label));
     k.appendChild(kpi('Won Level 1', L[0].won, pct(L[0].won, n) + ' of those who opened the game'));
     k.appendChild(kpi('After Level 1, the level that stops the most', M.steep ? 'Level ' + M.steep.lv : 'none', M.steep ? M.steep.stop.length + ' of ' + M.steep.at + ' who got to it did not win it' : 'nobody has stopped past Level 1'));
     k.appendChild(kpi('Furthest level won', M.maxC ? 'Level ' + M.maxC : 'none', M.maxC ? plural(L[M.maxC - 1].won, 'device', 'devices') : ''));
-    app.appendChild(k);
-
-    // the ladder
-    var card = h('div', { class: 'card', id: 'ladder' });
-    card.appendChild(h('h2', { text: 'Where they stop' }));
-    card.appendChild(h('p', { class: 'count', text: 'Each bar: the devices that won that level. Under it: the devices that got to the level and did not win it. Tap a level to see those devices below.' }));
-    var ol = h('ol', { class: 'funnel' });
-    var open = h('li', { class: 'row' }, [h('div', { class: 'top' }, [h('div', { class: 'name', text: 'Opened the game' }), h('div', { class: 'share', text: '100%' })]), h('div', { class: 'bar' }, [h('i', { style: 'width:86%' }), h('b', { text: String(n) })])]);
-    ol.appendChild(open);
-    var shown = allLv ? L : L.slice(0, LV_SHOWN);
-    shown.forEach(function (R) {
-      var isSteep = M.steep === R, row = h('li', { class: 'row' + (pick === R.lv ? ' on' : ''), tabindex: '0', role: 'button', 'data-lv': String(R.lv), 'aria-label': 'Level ' + R.lv + ': ' + R.won + ' won it, ' + R.stop.length + ' stopped at it. Show those devices.' });
-      row.appendChild(h('div', { class: 'top' }, [h('div', { class: 'name', text: 'Won Level ' + R.lv }), h('div', { class: 'share', text: pct(R.won, n) })]));
-      row.appendChild(h('div', { class: 'bar' }, [h('i', { style: 'width:' + Math.max(0.5, R.won * 100 / n * 0.86) + '%' }), h('b', { text: String(R.won) })]));
-      if (R.stop.length) row.appendChild(h('div', { class: 'drop' + (isSteep ? ' steep' : ''), text: (isSteep ? 'Stops the most after Level 1: ' : '') + R.stop.length + ' of ' + R.at + ' stopped at Level ' + R.lv + ' (' + pct(R.stop.length, R.at) + '): ' + stopWords(R) + (R.fresh ? ' · ' + R.fresh + ' seen today or yesterday, may be back' : '') }));
-      var t = 'Level ' + R.lv + ': ' + R.at + ' got to it, ' + R.won + ' won it' + (R.stop.length ? ', ' + R.stop.length + ' stopped here (' + stopWords(R) + ')' : ', nobody stopped here') + '.';
-      row.addEventListener('mousemove', function (ev) { showTip(ev, t); }); row.addEventListener('mouseleave', hideTip);
-      row.addEventListener('focus', function () { var r = row.getBoundingClientRect(); showTip({ clientX: r.left + 20, clientY: r.top + 10 }, t); }); row.addEventListener('blur', hideTip);
-      var go = function () { pick = (pick === R.lv) ? 0 : R.lv; allDev = false; render(); var j = $('journeys'); if (j && pick) j.scrollIntoView({ block: 'start' }); };
-      row.addEventListener('click', go); row.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
-      ol.appendChild(row);
-    });
-    card.appendChild(ol);
-    if (L.length > LV_SHOWN && !allLv) { var mb = h('button', { type: 'button', class: 'more', text: 'Show all ' + L.length + ' levels' }); mb.onclick = function () { allLv = true; render(); }; card.appendChild(mb); }
-    if (grp !== 'afterB') card.appendChild(h('p', { class: 'viewnote', style: 'margin:12px 0 0', text: 'Level 1 here counts everything before it too: on the flow of before, a device that left at the title, the film, the tutorial match or the tour never won Level 1. The before-and-after page splits those first minutes.' }));
-    app.appendChild(card);
-
-    // each level in numbers (the table view of the ladder, with the tries)
-    var tc = h('div', { class: 'card' });
-    tc.appendChild(h('h2', { text: 'What happened on each level' }));
-    tc.appendChild(h('p', { class: 'count', text: 'Tries, losses and times come from the battles the game itself reported. "Left it" is a battle with no verdict: the player retreated, or closed the game in the middle.' }));
+    return k;
+  }
+  function shownOf(M) { return allLv ? M.L : M.L.slice(0, LV_SHOWN); }
+  function openRow(tag, n) { return h(tag, { class: 'row open' }, [h('div', { class: 'top' }, [h('div', { class: 'name', text: 'Opened the game' }), h('div', { class: 'share', text: '100%' })]), h('div', { class: 'bar' }, [h('i', { style: 'width:86%' }), h('b', { text: String(n) })])]); }
+  function levelRow(tag, M, R, co) {   // one level of a ladder: its bar (the devices that won it), and under it who stopped at it; co names the cohort's column in the side-by-side view
+    var n = M.n, isSteep = M.steep === R, on = !!pick && pick.co === co && pick.lv === R.lv;
+    var row = h(tag, { class: 'row' + (on ? ' on' : ''), tabindex: '0', role: 'button', 'data-lv': String(R.lv), 'data-co': co, 'aria-label': (co ? CO[co] + ', ' : '') + 'Level ' + R.lv + ': ' + R.won + ' won it, ' + R.stop.length + ' stopped at it. Show those devices.' });
+    row.appendChild(h('div', { class: 'top' }, [h('div', { class: 'name', text: 'Won Level ' + R.lv }), h('div', { class: 'share', text: pct(R.won, n) })]));
+    row.appendChild(h('div', { class: 'bar' }, [h('i', { style: 'width:' + Math.max(0.5, R.won * 100 / n * 0.86) + '%' }), h('b', { text: String(R.won) })]));
+    if (R.stop.length) row.appendChild(h('div', { class: 'drop' + (isSteep ? ' steep' : ''), text: (isSteep ? 'Stops the most after Level 1: ' : '') + R.stop.length + ' of ' + R.at + ' stopped at Level ' + R.lv + ' (' + pct(R.stop.length, R.at) + '): ' + stopWords(R) + (R.fresh ? ' · ' + R.fresh + ' seen today or yesterday, may be back' : '') }));
+    var t = (co ? CO[co] + ', ' : '') + 'Level ' + R.lv + ': ' + R.at + ' got to it, ' + R.won + ' won it' + (R.stop.length ? ', ' + R.stop.length + ' stopped here (' + stopWords(R) + ')' : ', nobody stopped here') + '.';
+    row.addEventListener('mousemove', function (ev) { showTip(ev, t); }); row.addEventListener('mouseleave', hideTip);
+    row.addEventListener('focus', function () { var r = row.getBoundingClientRect(); showTip({ clientX: r.left + 20, clientY: r.top + 10 }, t); }); row.addEventListener('blur', hideTip);
+    var go = function () { pick = on ? null : { co: co, lv: R.lv }; allDev = false; render(); var j = $('journeys'); if (j && pick) j.scrollIntoView({ block: 'start' }); };
+    row.addEventListener('click', go); row.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+    return row;
+  }
+  function tableOf(M) {   // each level in numbers (the table view of a ladder, with the tries)
     var heads = ['Level', 'Got to it', 'Tried it', 'Won it', 'Stopped here', 'Tries', 'Lost', 'Left it', 'Won on the first try', 'Usual time of a win'];
     var tb = h('table', null, [h('thead', null, [h('tr', null, heads.map(function (x) { return h('th', { text: x }); }))])]), body = h('tbody');
-    shown.forEach(function (R) {
+    shownOf(M).forEach(function (R) {
       var md = median(R.winS), cell = function (v, zero) { return h('td', zero ? { text: String(v), class: 'z' } : { text: String(v) }); };
       body.appendChild(h('tr', M.steep === R ? { class: 'steep' } : null, [h('td', { text: 'Level ' + R.lv }), cell(R.at, !R.at), cell(R.tried, !R.tried), cell(R.won + (R.at ? ' (' + pct(R.won, R.at) + ')' : ''), !R.won), cell(R.stop.length, !R.stop.length), cell(R.tries, !R.tries), cell(R.l, !R.l), cell(R.r, !R.r),
         cell(R.tried ? R.first + ' of ' + R.tried : 'n/a', !R.tried), cell(md == null ? 'n/a' : clock(md), md == null)]));
     });
-    tb.appendChild(body); tc.appendChild(h('div', { class: 'scroll' }, [tb])); app.appendChild(tc);
+    tb.appendChild(body); return h('div', { class: 'scroll' }, [tb]);
+  }
+  var TABLE_NOTE = 'Tries, losses and times come from the battles the game itself reported. "Left it" is a battle with no verdict: the player retreated, or closed the game in the middle.';
+  function setDay(s) { day = (day === s) ? '' : s; pick = null; allLv = allDev = false; render(); }
+  function daySeg(V) {   // the day picker: every day of Eastern time since the swap, with the devices of this group first met that day
+    var box = $('segD'); box.innerHTML = ''; box.hidden = grp === 'before' || !V.days.length; if (box.hidden) return;
+    var cnt = {}; V.devs.forEach(function (d) { if (inGroup(d, grp)) cnt[d.day] = (cnt[d.day] || 0) + 1; });
+    var mk = function (val, label, n) { var bt = h('button', { type: 'button', 'data-day': val, 'aria-pressed': String(day === val) }, [document.createTextNode(label), n == null ? null : h('small', { text: String(n) })]); bt.onclick = function () { if (day !== val) setDay(val); }; return bt; };
+    box.appendChild(h('span', { class: 'seglabel', text: 'First met on (Eastern time):' }));
+    box.appendChild(mk('', 'Every day', null));
+    V.days.forEach(function (s) { box.appendChild(mk(s, dayName(s), cnt[s] || 0)); });
+  }
+  function dayRows(V) {   // the days since the swap, one row a day and model: a day belongs to the model that was live, and the day Model C went out is split at the moment
+    var cday = dayOf(C_T), sday = V.days[0], rows = [], base = V.devs.filter(function (d) { return coOf(d) !== ''; });
+    var of = function (s, co) { return base.filter(function (d) { return d.day === s && coOf(d) === co; }); };
+    V.days.forEach(function (s) {
+      var part = s === sday ? 'from ' + hourOf(Date.parse(V.swapAt)) : '';
+      if (s < cday) rows.push({ day: s, co: 'b', devs: of(s, 'b'), part: part });
+      else if (s > cday) rows.push({ day: s, co: 'c', devs: of(s, 'c'), part: part });
+      else { var bb = of(s, 'b'); if (bb.length) rows.push({ day: s, co: 'b', devs: bb, part: 'before ' + hourOf(C_T * 1000) }); rows.push({ day: s, co: 'c', devs: of(s, 'c'), part: 'from ' + hourOf(C_T * 1000) }); }
+    });
+    return rows;
+  }
+  function daysCard(V) {
+    var c = h('div', { class: 'card', id: 'bydays' });
+    c.appendChild(h('h2', { text: 'Day by day since the swap' }));
+    c.appendChild(h('p', { class: 'count', text: 'One row a day: the devices first met that day (Eastern time) and how far they have got so far. Each day belongs to the model that was live; the day Model C went out is split at that moment. Tap a day to see only its devices.' }));
+    var heads = ['First met', 'Model', 'Devices', 'Won Level 1', 'Level 2', 'Level 3', 'Level 4', 'Level 5', 'Furthest level won'];
+    var tb = h('table', null, [h('thead', null, [h('tr', null, heads.map(function (x, i) { return h('th', i === 1 ? { text: x, class: 'l' } : { text: x }); }))])]), body = h('tbody');
+    dayRows(V).forEach(function (r) {
+      var n = r.devs.length, far = 0, won = [0, 0, 0, 0, 0];
+      r.devs.forEach(function (d) { if (d.camp > far) far = d.camp; for (var k = 1; k <= 5; k++) if (d.camp >= k) won[k - 1]++; });
+      var cell = function (v, zero) { return h('td', zero ? { text: String(v), class: 'z' } : { text: String(v) }); };
+      var tr = h('tr', { class: 'pickable' + (day === r.day ? ' on' : ''), tabindex: '0', role: 'button', 'data-day': r.day, 'data-co': r.co, 'aria-label': dayName(r.day) + ', ' + CO[r.co] + ': ' + plural(n, 'device', 'devices') + '. Show only this day.' },
+        [h('td', { text: dayName(r.day) + (r.part ? ', ' + r.part : '') }), h('td', { class: 'l' }, [h('span', { class: 'dot' + (r.co === 'c' ? ' cc' : '') }), document.createTextNode(CO[r.co])]), cell(n, !n)].concat(won.map(function (w) { return cell(n ? w : '', !w); })).concat([cell(n ? (far ? 'Level ' + far : 'none') : '', !far)]));
+      tr.addEventListener('click', function () { setDay(r.day); }); tr.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setDay(r.day); } });
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); c.appendChild(h('div', { class: 'scroll' }, [tb]));
+    return c;
+  }
+  function render() {
+    var V = D[era], app = $('app'); app.innerHTML = ''; hideTip();
+    if (grp === 'before') day = '';
+    var duo = grp === 'cb', MC = duo ? model(V, 'c', day) : null, MB = duo ? model(V, 'b', day) : null, M = duo ? null : model(V, grp, day), n = duo ? MC.n + MB.n : M.n;
+    var cWhen = when(C_T * 1000), sWhen = when(Date.parse(V.swapAt)), dayWords = day ? ' Only the devices first met on ' + dayName(day) + ' (Eastern time).' : '';
+    $('lead').textContent = 'Every campaign level, one by one: how many devices won it, how many stopped at it, and what each device did on the way. Numbers as of ' + when(Date.parse(V.built)) + '.';
+    $('viewnote').textContent = (duo ? 'Model C: ' + plural(MC.n, 'device', 'devices') + ' first met from ' + cWhen + ' on. Model B: ' + plural(MB.n, 'device', 'devices') + ' first met from ' + sWhen + ' up to then.'
+      : grp === 'c' ? 'Model C: ' + plural(n, 'device', 'devices') + ' first met from ' + cWhen + ' on.'
+      : grp === 'b' ? 'Model B: ' + plural(n, 'device', 'devices') + ' first met from ' + sWhen + ' up to ' + cWhen + '.'
+      : GROUP[grp] + ': ' + plural(n, 'device', 'devices') + ' first met from ' + V.day0 + ' to ' + V.asOf + ' (UTC days)' + (grp === 'afterB' ? ', after the swap went live ' + sWhen : '') + '.') + dayWords + ' Our own devices are left out.';
+    Array.prototype.forEach.call(document.querySelectorAll('#segG button'), function (bt) { bt.setAttribute('aria-pressed', String(bt.getAttribute('data-g') === grp)); });
+    Array.prototype.forEach.call(document.querySelectorAll('#segE button'), function (bt) { bt.setAttribute('aria-pressed', String(bt.getAttribute('data-v') === era)); });
+    daySeg(V);
+    var after = grp === 'cb' || grp === 'c' || grp === 'b' || grp === 'afterB';
+    if (!n) {
+      app.appendChild(h('div', { class: 'empty', text: day ? 'No device of this group was first met on ' + dayName(day) + '. Pick another day or group above.' : 'No device in this group yet. Pick another group above.' }));
+      if (after) app.appendChild(daysCard(V));
+      return;
+    }
+    var more = function (len) { if (len > LV_SHOWN && !allLv) { var mb = h('button', { type: 'button', class: 'more', text: 'Show all ' + len + ' levels' }); mb.onclick = function () { allLv = true; render(); }; return mb; } return null; };
+    if (duo) {
+      // MODEL C BESIDE MODEL B: each cohort's own ladder, a column each, a level's two rows on one line
+      var cols = [['c', MC], ['b', MB]].map(function (a) {
+        var co = a[0], Mx = a[1], cells = [], head = h('div', { class: 'head', 'data-co': co });
+        head.appendChild(h('h2', null, [h('span', { class: 'dot' + (co === 'c' ? ' cc' : '') }), document.createTextNode(CO[co])]));
+        head.appendChild(h('p', { class: 'count', text: plural(Mx.n, 'device', 'devices') + (co === 'c' ? ' first met from ' + cWhen + ' on.' : ' first met from ' + sWhen + ' up to ' + cWhen + '.') }));
+        if (Mx.n) { head.appendChild(h('p', { class: 'count ver', text: 'Game versions they first opened: ' + verWords(Mx.cv) + '.' })); head.appendChild(kpisOf(Mx, CO[co])); }
+        else head.appendChild(h('div', { class: 'empty', text: 'No ' + CO[co] + ' device' + (day ? ' was first met on ' + dayName(day) + '.' : ' yet.') }));
+        cells.push(head);
+        if (Mx.n) { cells.push(openRow('div', Mx.n)); shownOf(Mx).forEach(function (R) { cells.push(levelRow('div', Mx, R, co)); }); }
+        return { co: co, cells: cells };
+      });
+      var rowsN = Math.max(cols[0].cells.length, cols[1].cells.length), grid = h('div', { class: 'duo', id: 'ladders', style: 'grid-template-rows:repeat(' + rowsN + ',auto)' });
+      cols.forEach(function (c) { for (var i = 0; i < rowsN; i++) grid.appendChild(h('div', { class: 'cell' + (c.co === 'c' ? ' cc' : '') + (i === 0 ? ' first' : '') + (i === rowsN - 1 ? ' last' : ''), 'data-col': c.co }, [c.cells[i] || null])); });
+      // at a glance: the first five levels, the two models in two columns (the whole answer on one phone screen)
+      var wonAt = function (Mx, k) { var w = 0; Mx.devs.forEach(function (d) { if (d.camp >= k) w++; }); return h('td', { text: Mx.n ? w + ' (' + pct(w, Mx.n) + ')' : '' }); };
+      var gb = h('tbody', null, [h('tr', null, [h('td', { text: 'Devices' }), h('td', { text: String(MC.n) }), h('td', { text: String(MB.n) })])]);
+      for (var k = 1; k <= 5; k++) gb.appendChild(h('tr', null, [h('td', { text: 'Won Level ' + k }), wonAt(MC, k), wonAt(MB, k)]));
+      app.appendChild(h('div', { class: 'card glance' }, [h('h2', { text: 'At a glance' }), h('p', { class: 'count', text: 'The first five levels: the devices that won each one so far, and their share of that model\'s devices.' }),
+        h('table', { id: 'glance' }, [h('thead', null, [h('tr', null, [h('th', { text: '' }), h('th', null, [h('span', { class: 'dot cc' }), document.createTextNode('Model C')]), h('th', null, [h('span', { class: 'dot' }), document.createTextNode('Model B')])])]), gb])]));
+      app.appendChild(h('div', { class: 'lede' }, [h('h2', { text: 'Where they stop' }), h('p', { class: 'count', text: 'Each bar: the devices that won that level, as a share of that model\'s devices. Under it: the devices that got to the level and did not win it. Tap a level to see those devices below.' })]));
+      app.appendChild(grid);
+      var mbD = more(Math.max(MC.L.length, MB.L.length)); if (mbD) app.appendChild(h('p', null, [mbD]));
+      app.appendChild(h('div', { class: 'lede' }, [h('h2', { text: 'What happened on each level' }), h('p', { class: 'count', text: TABLE_NOTE })]));
+      app.appendChild(h('div', { class: 'pair', id: 'tables' }, cols.map(function (c) { var Mx = c.co === 'c' ? MC : MB; return h('div', { class: 'card', 'data-co': c.co }, [h('h2', null, [h('span', { class: 'dot' + (c.co === 'c' ? ' cc' : '') }), document.createTextNode(CO[c.co])]), Mx.n ? tableOf(Mx) : h('div', { class: 'empty', text: 'No device in this view.' })]); })));
+    } else {
+      app.appendChild(kpisOf(M, GROUP[grp]));
+      // the ladder
+      var card = h('div', { class: 'card' + (grp === 'c' ? ' cc' : ''), id: 'ladder' });
+      card.appendChild(h('h2', { text: 'Where they stop' }));
+      card.appendChild(h('p', { class: 'count', text: 'Each bar: the devices that won that level. Under it: the devices that got to the level and did not win it. Tap a level to see those devices below.' }));
+      if (grp === 'c' || grp === 'b') card.appendChild(h('p', { class: 'count ver', text: 'Game versions they first opened: ' + verWords(M.cv) + '.' }));
+      var ol = h('ol', { class: 'funnel' });
+      ol.appendChild(openRow('li', M.n));
+      shownOf(M).forEach(function (R) { ol.appendChild(levelRow('li', M, R, '')); });
+      card.appendChild(ol);
+      var mbS = more(M.L.length); if (mbS) card.appendChild(mbS);
+      if (grp === 'before' || grp === 'all') card.appendChild(h('p', { class: 'viewnote', style: 'margin:12px 0 0', text: 'Level 1 here counts everything before it too: on the flow of before, a device that left at the title, the film, the tutorial match or the tour never won Level 1. The before-and-after page splits those first minutes.' }));
+      app.appendChild(card);
+      app.appendChild(h('div', { class: 'card', id: 'levels' }, [h('h2', { text: 'What happened on each level' }), h('p', { class: 'count', text: TABLE_NOTE }), tableOf(M)]));
+    }
+    if (after) app.appendChild(daysCard(V));
 
     // each device's journey
     var jc = h('div', { class: 'card', id: 'journeys' });
-    var list = M.devs.filter(function (d) { return !pick || d.camp === pick - 1; }).sort(function (a, b) { return a.camp - b.camp || a.first - b.first; });
-    jc.appendChild(h('h2', { text: pick ? 'The ' + plural(list.length, 'device', 'devices') + ' that stopped at Level ' + pick : "Each device's journey" }));
-    jc.appendChild(h('p', { class: 'count', text: 'One row a device, its battles in the order it played them, from the lowest level reached to the highest. No name and no id is shown.' }));
-    if (pick) { var cb = h('button', { type: 'button', class: 'more', text: 'Show every device' }); cb.onclick = function () { pick = 0; allDev = false; render(); }; jc.appendChild(h('p', null, [cb])); }
+    var pool = duo ? MC.devs.concat(MB.devs) : M.devs, order = { c: 0, b: 1, '': 2 };
+    var list = pool.filter(function (d) { return !pick || ((!pick.co || coOf(d) === pick.co) && d.camp === pick.lv - 1); }).sort(function (a, b) { return (duo ? order[coOf(a)] - order[coOf(b)] : 0) || a.camp - b.camp || a.first - b.first; });
+    jc.appendChild(h('h2', { text: pick ? 'The ' + plural(list.length, 'device', 'devices') + ' that stopped at Level ' + pick.lv + (pick.co ? ' on ' + CO[pick.co] : '') : "Each device's journey" }));
+    jc.appendChild(h('p', { class: 'count', text: 'One row a device, its battles in the order it played them, from the lowest level reached to the highest' + (duo ? ', Model C first' : '') + '. No name and no id is shown.' }));
+    if (pick) { var cb = h('button', { type: 'button', class: 'more', text: 'Show every device' }); cb.onclick = function () { pick = null; allDev = false; render(); }; jc.appendChild(h('p', null, [cb])); }
     jc.appendChild(h('div', { class: 'legend' }, [
       h('span', { class: 'chip camp w' }, [h('span', { class: 'g', text: GLYPH.w }), document.createTextNode('L3'), h('small', { text: '1:20' })]), h('span', { text: 'won Level 3 in 1:20' }),
       h('span', { class: 'chip camp l' }, [h('span', { class: 'g', text: GLYPH.l }), document.createTextNode('L3')]), h('span', { text: 'lost it' }),
@@ -249,19 +378,22 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
     var nc = h('div', { class: 'card' });
     nc.appendChild(h('h2', { text: 'How to read it' }));
     nc.appendChild(h('ul', { class: 'plain' }, [
+      h('li', { text: 'Model C = devices first met from ' + cWhen + ' on: the last of that night\'s game updates went out then. Model B = devices first met from the swap (' + sWhen + ') up to that moment. A Model C save carries the same stamp as a Model B save, so only the clock tells them apart: the moment HQ first met the device.' }),
+      h('li', { text: 'The days are days on Eastern time, by the moment HQ first met the device. The day Model C went out is split at that moment.' }),
+      h('li', { text: 'Model C\'s devices are new and may still climb; Model B\'s have had more days. Set a day beside a day before reading much into a gap, and look at the game version each device first opened.' }),
       h('li', { text: 'A device "stopped at Level 4" when it won Level 3 and has not won Level 4. It may have tried Level 4 and lost, left the battle, or never started it. A device seen today or yesterday may still come back and move on.' }),
       h('li', { text: '"Won Level 5" here is the step the before-and-after page calls "Reached Level 5": the same devices.' }),
       h('li', { text: 'The level a device has won is HQ\'s own count for it. The tries, losses and times are the battles the game reported, so a device on an old game version shows its wins and few tries.' }),
-      h('li', { text: 'Model B = devices first met after the swap whose save rolled Model B (the film, then campaign level 1). Before the swap = every device first met before it. Everyone = both, and the few after the swap with no stamp.' }),
+      h('li', { text: 'After the swap = every device first met after it whose save rolled the new first minutes (the film, then campaign level 1): Model B and Model C together. Before the swap = every device first met before it. Everyone = both, and the few after the swap with no stamp.' }),
       h('li', { text: 'With fewer than about 20 devices in a group, each line is a count, not yet a pattern.' })
     ]));
     app.appendChild(nc);
   }
   function wire() {
-    Array.prototype.forEach.call(document.querySelectorAll('#segG button'), function (bt) { bt.hidden = false; bt.onclick = function () { grp = bt.getAttribute('data-g'); pick = 0; allLv = allDev = false; render(); }; });
-    Array.prototype.forEach.call(document.querySelectorAll('#segE button'), function (bt) { bt.hidden = !D[bt.getAttribute('data-v')]; bt.onclick = function () { era = bt.getAttribute('data-v'); pick = 0; allLv = allDev = false; render(); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('#segG button'), function (bt) { bt.hidden = false; bt.onclick = function () { grp = bt.getAttribute('data-g'); pick = null; allLv = allDev = false; render(); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('#segE button'), function (bt) { bt.hidden = !D[bt.getAttribute('data-v')]; bt.onclick = function () { era = bt.getAttribute('data-v'); pick = null; allLv = allDev = false; render(); }; });
   }
-  function start(R) { D = {}; if (R.ads) D.ads = prep(R.ads); if (R.all) D.all = prep(R.all); if (!model(D.ads, 'afterB').n) grp = 'all'; wire(); render(); }
+  function start(R) { D = {}; if (R.ads) D.ads = prep(R.ads); if (R.all) D.all = prep(R.all); if (!model(D.ads, 'afterB', '').n) grp = 'all'; wire(); render(); }
   var LIVE = true;
   if (!LIVE) { $('nav').hidden = true; start(RAW); return; }
   // THE LIVE PAGE: no number rides in this file. The War Room's password page keeps the keyed link in this browser (the name below is the one it and
