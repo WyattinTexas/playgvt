@@ -5,9 +5,9 @@
 <title>GVT War Room · the campaign, level by level</title>
 <style>
 .viz-root { color-scheme: light; --surface-1: #ffffff; --surface-2: #f5f5f4; --line: #e4e4e2; --text-primary: #191919; --text-secondary: #5f5f5f;
-  --series-1: #257de0; --series-2: #f47230; --neutral: #a9a9a6; --critical: #dc3c3d; --good: #0aac23; --warning: #fbb315; }
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --neutral: #a9a9a6; --critical: #dc3c3d; --good: #0aac23; --warning: #fbb315; }
 @media (prefers-color-scheme: dark) { .viz-root { color-scheme: dark; --surface-1: #191919; --surface-2: #242424; --line: #383838; --text-primary: #efefef; --text-secondary: #a3a3a3;
-  --series-1: #338ced; --series-2: #e76624; --neutral: #6f6f6c; --critical: #eb6263; --good: #0aac23; --warning: #fbb315; } }
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --neutral: #6f6f6c; --critical: #eb6263; --good: #0aac23; --warning: #fbb315; } }
 html, body { margin: 0; background: #fff; }
 @media (prefers-color-scheme: dark) { html, body { background: #191919; } }
 .viz-root { background: var(--surface-1); color: var(--text-primary); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; min-height: 100dvh;
@@ -39,10 +39,10 @@ p { margin: 0 0 10px; } .sub { color: var(--text-secondary); max-width: 76ch; }
 .row .name { font-weight: 650; font-size: 16px; } .row .share { color: var(--text-secondary); font-size: 14px; white-space: nowrap; }
 .bar { display: flex; align-items: center; gap: 8px; min-height: 20px; margin-top: 3px; }
 .bar i { display: block; height: 18px; border-radius: 0 4px 4px 0; min-width: 2px; flex: none; background: var(--series-1); }
-.cc .bar i { background: var(--series-2); }
+.cc .bar i { background: var(--series-2); } .cd .bar i { background: var(--series-3); }
 .bar b { font-weight: 700; font-size: 16px; white-space: nowrap; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--series-1); margin-right: 8px; }
-.dot.cc { background: var(--series-2); }
+.dot.cc { background: var(--series-2); } .dot.cd { background: var(--series-3); }
 .drop { font-size: 14px; color: var(--text-secondary); }
 .drop.steep { color: var(--text-primary); font-weight: 700; } .drop.steep::before { content: "\25BC"; color: var(--critical); margin-right: 6px; }
 .empty { background: var(--surface-2); border-radius: 10px; padding: 14px; color: var(--text-secondary); }
@@ -52,20 +52,20 @@ tr.steep td { font-weight: 700; } td.z { color: var(--text-secondary); }
 td.l, th.l { text-align: left; }
 tr.pickable { cursor: pointer; } tr.pickable.on td { background: var(--surface-2); font-weight: 700; }
 .scroll { overflow-x: auto; }
-/* MODEL C BESIDE MODEL B: one grid, filled a column at a time, so a level's two rows share one height and stand side by side; one column under the other on a phone */
-.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: column; column-gap: 18px; margin: 0 0 18px; }
-.duo > .cell { border-left: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0 16px; min-width: 0; }
+/* MODEL D BESIDE MODEL C AND MODEL B: one grid, filled a column at a time, so a level's three rows share one height and stand side by side; one column under the other on a narrow glass */
+.duo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: column; column-gap: 14px; margin: 0 0 18px; }
+.duo > .cell { border-left: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0 13px; min-width: 0; }
 .duo > .cell.first { border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; padding-top: 16px; }
 .duo > .cell.last { border-bottom: 1px solid var(--line); border-radius: 0 0 14px 14px; padding-bottom: 12px; }
-.duo .head { display: flex; flex-direction: column; height: 100%; } .duo .head .kpis { margin-top: auto; padding-top: 10px; }   /* the two heads share one height: the tiles stand on one line */
+.duo .head { display: flex; flex-direction: column; height: 100%; } .duo .head .kpis { margin-top: auto; padding-top: 10px; }   /* the three heads share one height: the tiles stand on one line */
 .duo .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
-.duo .kpi { padding: 10px 12px; } .duo .kpi .v { font-size: 26px; }
-.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin: 0 0 18px; } .pair > .card { margin: 0; min-width: 0; }
-.pair table { font-size: 14px; } .pair th, .pair td { padding: 7px 5px; }
+.duo .kpi { padding: 9px 10px; } .duo .kpi .l, .duo .kpi .s { font-size: 13px; } .duo .kpi .v { font-size: 24px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 0 0 18px; } .pair > .card { margin: 0; min-width: 0; }   /* the three tables one under the other: ten columns each do not fit three abreast */
 .lede { margin: 0 0 10px; } .lede h2 { margin: 0 0 2px; }
-.glance { max-width: 640px; } .glance table { font-size: 16px; } .glance td:first-child { font-weight: 650; } .glance thead th { font-size: 15px; color: var(--text-primary); }
-@media (max-width: 880px) { .duo { display: block; } .duo > .cell.last { margin-bottom: 18px; } .pair { grid-template-columns: minmax(0, 1fr); }
-  .seg { gap: 6px; margin: 10px 0 2px; } .seg button { padding: 8px 12px; font-size: 16px; } }
+.glance { max-width: 820px; } .glance table { font-size: 16px; } .glance td:first-child { font-weight: 650; } .glance thead th { font-size: 15px; color: var(--text-primary); }
+@media (max-width: 1040px) { .duo { display: block; } .duo > .cell.last { margin-bottom: 18px; } }
+@media (max-width: 880px) { .seg { gap: 6px; margin: 10px 0 2px; } .seg button { padding: 8px 12px; font-size: 16px; }
+  .glance table { font-size: 14px; } .glance th, .glance td { padding: 8px 4px; } .glance thead th { font-size: 13px; } .glance thead th .dot { display: block; margin: 0 0 4px auto; } }   /* four columns on a phone: the dot above its model's name */
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--text-secondary); margin: 0 0 12px; }
 .dev { border-top: 1px solid var(--line); padding: 12px 0; } .dev:first-of-type { border-top: 0; }
 .dev .t { font-weight: 700; font-size: 16px; } .dev .m { color: var(--text-secondary); font-size: 14px; margin: 0 0 8px; }
@@ -86,7 +86,7 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
 <h1>Level by level</h1>
 <p class="nav" id="nav"><a href="../">The War Room</a> · <a href="../swap/">Before and after Model B</a></p>
 <p class="sub" id="lead"></p>
-<div class="seg" id="segG" role="group" aria-label="Which players"><button type="button" data-g="cb" aria-pressed="true">Model C beside Model B</button><button type="button" data-g="c" aria-pressed="false">Model C</button><button type="button" data-g="b" aria-pressed="false">Model B</button><button type="button" data-g="afterB" aria-pressed="false">After the swap (B and C together)</button><button type="button" data-g="before" aria-pressed="false">Before the swap</button><button type="button" data-g="all" aria-pressed="false">Everyone</button></div>
+<div class="seg" id="segG" role="group" aria-label="Which players"><button type="button" data-g="dcb" aria-pressed="true">Models D, C and B side by side</button><button type="button" data-g="d" aria-pressed="false">Model D</button><button type="button" data-g="c" aria-pressed="false">Model C</button><button type="button" data-g="b" aria-pressed="false">Model B</button><button type="button" data-g="afterB" aria-pressed="false">After the swap (B, C and D together)</button><button type="button" data-g="before" aria-pressed="false">Before the swap</button><button type="button" data-g="all" aria-pressed="false">Everyone</button></div>
 <div class="seg" id="segE" role="group" aria-label="Since when"><button type="button" data-v="ads" aria-pressed="true">Since the ads started (Dec 19)</button><button type="button" data-v="all" aria-pressed="false">Everything since launch (Nov 25)</button></div>
 <div class="seg" id="segD" role="group" aria-label="First met on which day" hidden></div>
 <p class="viewnote" id="state" role="status" aria-live="polite"></p>
@@ -98,8 +98,9 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
 <script>
 (function () {
   'use strict';
-  var RAW = JSON.parse(document.getElementById('data').textContent), D = {}, era = 'ads', grp = 'cb', day = '', pick = null, allLv = false, allDev = false;
+  var RAW = JSON.parse(document.getElementById('data').textContent), D = {}, era = 'ads', grp = 'dcb', day = '', pick = null, allLv = false, allDev = false;
   var MODEL_C_AT = '2026-12-26T06:46:05Z', C_T = Date.parse(MODEL_C_AT) / 1000;   // THE MODEL C MOMENT, laid by look_lbl.py (the one place that holds it): a device first met at or after it is Model C
+  var MODEL_D_AT = '2026-12-27T00:01:14Z', D_T = Date.parse(MODEL_D_AT) / 1000;   // THE MODEL D MOMENT, laid the same way: a device first met at or after it is Model D, and Model C ends there
   var LV_SHOWN = 30, DEV_SHOWN = 40;
   var $ = function (id) { return document.getElementById(id); };
   var h = function (tag, attrs, kids) { var e = document.createElement(tag); for (var k in (attrs || {})) { if (k === 'text') e.textContent = attrs[k]; else if (k === 'html') e.innerHTML = attrs[k]; else e.setAttribute(k, attrs[k]); } (kids || []).forEach(function (c) { if (c) e.appendChild(c); }); return e; };
@@ -113,8 +114,8 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
   var dayName = function (s) { return tidy(new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10), 12)).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'numeric', day: 'numeric' })); };
   var clock = function (s) { s = Math.max(0, s | 0); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
   var median = function (a) { if (!a.length) return null; a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2); };
-  var GROUP = { cb: 'Model C beside Model B', c: 'Model C', b: 'Model B', afterB: 'After the swap, Model B and C together', before: 'Before the swap', all: 'Everyone' };
-  var CO = { c: 'Model C', b: 'Model B' };
+  var GROUP = { dcb: 'Models D, C and B side by side', d: 'Model D', c: 'Model C', b: 'Model B', afterB: 'After the swap, Model B, C and D together', before: 'Before the swap', all: 'Everyone' };
+  var CO = { d: 'Model D', c: 'Model C', b: 'Model B' }, COS = ['d', 'c', 'b'], CLS = { d: ' cd', c: ' cc', b: '' };   // the three cohorts, the newest first; each one's colour class (Model B wears the page's blue)
   var MODE = { opener: 'Tutorial match', elite: 'Elite campaign', third: 'Third campaign', park: 'Park', raid: 'Raid', rival: 'Rival', survival: 'Survival', bf: 'Battlefields', bfbig: 'Battlefields', rk: 'Ranked', away: 'Away battle', gauntlet: 'Gauntlet', globe: 'Globe', desert: 'Desert', coopcamp: 'Co-op campaign', invasion: 'Invasion', partyraid: 'Party raid' };
   var SCREEN = { title: 'the title', intro: 'the film', opener: 'the tutorial match', tour: "Sarge's tour", menu: 'the menu', battle: 'the middle of a battle', win: 'a win screen', lose: 'a loss screen', ad: 'an ad', shop: 'the shop', pitch: 'an offer', picker: 'the level picker' };
   var PLAT = { ios: 'iPhone', android: 'Android', web: 'Web' };
@@ -150,9 +151,9 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
     return { asOf: j.asOf, day0: j.day0, built: hq.built, swapAt: swapAt, client: (hq.swap || {}).client, devs: devs.filter(function (d) { return !d.team; }), team: devs.filter(function (d) { return d.team; }).length,
       days: daysFrom(Date.parse(swapAt), Date.parse(hq.built) || Date.parse(j.asOf + 'T23:59:59Z')) };
   }
-  // the cohort of a device: c Model C, b Model B, '' neither (first met before the swap, or after it with no Model B stamp). The stamp is one for both: the clock tells them apart.
-  function coOf(d) { return (d.sw === 1 && d.mb === 1) ? (d.first >= C_T ? 'c' : 'b') : ''; }
-  function inGroup(d, g) { var co = coOf(d); return g === 'c' ? co === 'c' : g === 'b' ? co === 'b' : (g === 'afterB' || g === 'cb') ? co !== '' : g === 'before' ? !d.sw : true; }
+  // the cohort of a device: d Model D, c Model C, b Model B, '' neither (first met before the swap, or after it with no Model B stamp). The stamp is one for all three: the clock tells them apart.
+  function coOf(d) { return (d.sw === 1 && d.mb === 1) ? (d.first >= D_T ? 'd' : d.first >= C_T ? 'c' : 'b') : ''; }
+  function inGroup(d, g) { var co = coOf(d); return CO[g] ? co === g : (g === 'afterB' || g === 'dcb') ? co !== '' : g === 'before' ? !d.sw : true; }
   function model(V, g, dy) {
     var devs = V.devs.filter(function (d) { return inGroup(d, g) && (!dy || d.day === dy); }), n = devs.length, maxC = 0, cv = {};
     devs.forEach(function (d) { if (d.camp > maxC) maxC = d.camp; cv[d.cv0] = (cv[d.cv0] || 0) + 1; });
@@ -220,7 +221,7 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
     var stamp = co ? '' : d.mb === 1 ? 'a Model B stamp on a device met before the swap' : d.mb === 0 ? 'the flow of before (kept by the dial)' : (d.sw ? 'no model stamp' : 'the flow of before');
     var meta = [PLAT[d.plat] || 'Device', d.first ? 'first met ' + when(d.first * 1000) : '', stamp, d.cv0 ? 'game v' + d.cv0 : '',
       why, 'last seen ' + seen(d) + (d.ago <= 1 ? ' (may be back)' : ''), SCREEN[d.end] ? 'closed the game on ' + SCREEN[d.end] : '', d.other ? plural(d.other, 'battle', 'battles') + ' outside the campaign' : ''].filter(Boolean).join(' · ');
-    return h('div', { class: 'dev', 'data-co': co }, [h('div', { class: 't' }, [co ? h('span', { class: 'dot' + (co === 'c' ? ' cc' : '') }) : null, document.createTextNode((co ? CO[co] + ' · ' : '') + title)]), h('p', { class: 'm', text: meta }), chipsOf(d)]);
+    return h('div', { class: 'dev', 'data-co': co }, [h('div', { class: 't' }, [co ? h('span', { class: 'dot' + CLS[co] }) : null, document.createTextNode((co ? CO[co] + ' · ' : '') + title)]), h('p', { class: 'm', text: meta }), chipsOf(d)]);
   }
   var kpi = function (l, v, s) { return h('div', { class: 'kpi' }, [h('div', { class: 'l', text: l }), h('div', { class: 'v', text: String(v) }), h('div', { class: 's', text: s })]); };
   function kpisOf(M, label) {
@@ -266,21 +267,23 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
     box.appendChild(mk('', 'Every day', null));
     V.days.forEach(function (s) { box.appendChild(mk(s, dayName(s), cnt[s] || 0)); });
   }
-  function dayRows(V) {   // the days since the swap, one row a day and model: a day belongs to the model that was live, and the day Model C went out is split at the moment
-    var cday = dayOf(C_T), sday = V.days[0], rows = [], base = V.devs.filter(function (d) { return coOf(d) !== ''; });
+  function dayRows(V) {   // the days since the swap, one row a day and model: a day belongs to the model that was live, and a day a model went out is split at that moment
+    var S_T = Date.parse(V.swapAt) / 1000, SPAN = [['b', S_T, C_T], ['c', C_T, D_T], ['d', D_T, Infinity]], rows = [], base = V.devs.filter(function (d) { return coOf(d) !== ''; });   // each model's time: from its moment up to the next one's
     var of = function (s, co) { return base.filter(function (d) { return d.day === s && coOf(d) === co; }); };
     V.days.forEach(function (s) {
-      var part = s === sday ? 'from ' + hourOf(Date.parse(V.swapAt)) : '';
-      if (s < cday) rows.push({ day: s, co: 'b', devs: of(s, 'b'), part: part });
-      else if (s > cday) rows.push({ day: s, co: 'c', devs: of(s, 'c'), part: part });
-      else { var bb = of(s, 'b'); if (bb.length) rows.push({ day: s, co: 'b', devs: bb, part: 'before ' + hourOf(C_T * 1000) }); rows.push({ day: s, co: 'c', devs: of(s, 'c'), part: 'from ' + hourOf(C_T * 1000) }); }
+      var live = SPAN.filter(function (a) { return dayOf(a[1]) <= s && (a[2] === Infinity || dayOf(a[2] - 1) >= s); });   // the models that were live on some part of this day, the oldest first
+      live.forEach(function (a, i) {
+        var devs = of(s, a[0]), ends = i < live.length - 1; if (ends && !devs.length) return;   // the model live at the day's end always has its row; one that ended that day only when a device was met on it
+        var from = dayOf(a[1]) === s ? hourOf(a[1] * 1000) : '', to = ends ? hourOf(a[2] * 1000) : '';
+        rows.push({ day: s, co: a[0], devs: devs, part: from && to ? from + ' to ' + to : from ? 'from ' + from : to ? 'before ' + to : '' });
+      });
     });
     return rows;
   }
   function daysCard(V) {
     var c = h('div', { class: 'card', id: 'bydays' });
     c.appendChild(h('h2', { text: 'Day by day since the swap' }));
-    c.appendChild(h('p', { class: 'count', text: 'One row a day: the devices first met that day (Eastern time) and how far they have got so far. Each day belongs to the model that was live; the day Model C went out is split at that moment. Tap a day to see only its devices.' }));
+    c.appendChild(h('p', { class: 'count', text: 'One row a day: the devices first met that day (Eastern time) and how far they have got so far. Each day belongs to the model that was live; a day a model went out is split at that moment. Tap a day to see only its devices.' }));
     var heads = ['First met', 'Model', 'Devices', 'Won Level 1', 'Level 2', 'Level 3', 'Level 4', 'Level 5', 'Furthest level won'];
     var tb = h('table', null, [h('thead', null, [h('tr', null, heads.map(function (x, i) { return h('th', i === 1 ? { text: x, class: 'l' } : { text: x }); }))])]), body = h('tbody');
     dayRows(V).forEach(function (r) {
@@ -288,7 +291,7 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
       r.devs.forEach(function (d) { if (d.camp > far) far = d.camp; for (var k = 1; k <= 5; k++) if (d.camp >= k) won[k - 1]++; });
       var cell = function (v, zero) { return h('td', zero ? { text: String(v), class: 'z' } : { text: String(v) }); };
       var tr = h('tr', { class: 'pickable' + (day === r.day ? ' on' : ''), tabindex: '0', role: 'button', 'data-day': r.day, 'data-co': r.co, 'aria-label': dayName(r.day) + ', ' + CO[r.co] + ': ' + plural(n, 'device', 'devices') + '. Show only this day.' },
-        [h('td', { text: dayName(r.day) + (r.part ? ', ' + r.part : '') }), h('td', { class: 'l' }, [h('span', { class: 'dot' + (r.co === 'c' ? ' cc' : '') }), document.createTextNode(CO[r.co])]), cell(n, !n)].concat(won.map(function (w) { return cell(n ? w : '', !w); })).concat([cell(n ? (far ? 'Level ' + far : 'none') : '', !far)]));
+        [h('td', { text: dayName(r.day) + (r.part ? ', ' + r.part : '') }), h('td', { class: 'l' }, [h('span', { class: 'dot' + CLS[r.co] }), document.createTextNode(CO[r.co])]), cell(n, !n)].concat(won.map(function (w) { return cell(n ? w : '', !w); })).concat([cell(n ? (far ? 'Level ' + far : 'none') : '', !far)]));
       tr.addEventListener('click', function () { setDay(r.day); }); tr.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setDay(r.day); } });
       body.appendChild(tr);
     });
@@ -298,17 +301,18 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
   function render() {
     var V = D[era], app = $('app'); app.innerHTML = ''; hideTip();
     if (grp === 'before') day = '';
-    var duo = grp === 'cb', MC = duo ? model(V, 'c', day) : null, MB = duo ? model(V, 'b', day) : null, M = duo ? null : model(V, grp, day), n = duo ? MC.n + MB.n : M.n;
-    var cWhen = when(C_T * 1000), sWhen = when(Date.parse(V.swapAt)), dayWords = day ? ' Only the devices first met on ' + dayName(day) + ' (Eastern time).' : '';
+    var duo = grp === 'dcb', MX = {}; if (duo) COS.forEach(function (co) { MX[co] = model(V, co, day); });   // the side-by-side view: each cohort's own count
+    var M = duo ? null : model(V, grp, day), n = duo ? MX.d.n + MX.c.n + MX.b.n : M.n;
+    var dWhen = when(D_T * 1000), cWhen = when(C_T * 1000), sWhen = when(Date.parse(V.swapAt));
+    var SAID = { d: ' first met from ' + dWhen + ' on.', c: ' first met from ' + cWhen + ' up to ' + dWhen + '.', b: ' first met from ' + sWhen + ' up to ' + cWhen + '.' }, dayWords = day ? ' Only the devices first met on ' + dayName(day) + ' (Eastern time).' : '';
     $('lead').textContent = 'Every campaign level, one by one: how many devices won it, how many stopped at it, and what each device did on the way. Numbers as of ' + when(Date.parse(V.built)) + '.';
-    $('viewnote').textContent = (duo ? 'Model C: ' + plural(MC.n, 'device', 'devices') + ' first met from ' + cWhen + ' on. Model B: ' + plural(MB.n, 'device', 'devices') + ' first met from ' + sWhen + ' up to then.'
-      : grp === 'c' ? 'Model C: ' + plural(n, 'device', 'devices') + ' first met from ' + cWhen + ' on.'
-      : grp === 'b' ? 'Model B: ' + plural(n, 'device', 'devices') + ' first met from ' + sWhen + ' up to ' + cWhen + '.'
+    $('viewnote').textContent = (duo ? COS.map(function (co) { return CO[co] + ': ' + plural(MX[co].n, 'device', 'devices') + SAID[co]; }).join(' ')
+      : CO[grp] ? CO[grp] + ': ' + plural(n, 'device', 'devices') + SAID[grp]
       : GROUP[grp] + ': ' + plural(n, 'device', 'devices') + ' first met from ' + V.day0 + ' to ' + V.asOf + ' (UTC days)' + (grp === 'afterB' ? ', after the swap went live ' + sWhen : '') + '.') + dayWords + ' Our own devices are left out.';
     Array.prototype.forEach.call(document.querySelectorAll('#segG button'), function (bt) { bt.setAttribute('aria-pressed', String(bt.getAttribute('data-g') === grp)); });
     Array.prototype.forEach.call(document.querySelectorAll('#segE button'), function (bt) { bt.setAttribute('aria-pressed', String(bt.getAttribute('data-v') === era)); });
     daySeg(V);
-    var after = grp === 'cb' || grp === 'c' || grp === 'b' || grp === 'afterB';
+    var after = duo || !!CO[grp] || grp === 'afterB';
     if (!n) {
       app.appendChild(h('div', { class: 'empty', text: day ? 'No device of this group was first met on ' + dayName(day) + '. Pick another day or group above.' : 'No device in this group yet. Pick another group above.' }));
       if (after) app.appendChild(daysCard(V));
@@ -316,37 +320,37 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
     }
     var more = function (len) { if (len > LV_SHOWN && !allLv) { var mb = h('button', { type: 'button', class: 'more', text: 'Show all ' + len + ' levels' }); mb.onclick = function () { allLv = true; render(); }; return mb; } return null; };
     if (duo) {
-      // MODEL C BESIDE MODEL B: each cohort's own ladder, a column each, a level's two rows on one line
-      var cols = [['c', MC], ['b', MB]].map(function (a) {
-        var co = a[0], Mx = a[1], cells = [], head = h('div', { class: 'head', 'data-co': co });
-        head.appendChild(h('h2', null, [h('span', { class: 'dot' + (co === 'c' ? ' cc' : '') }), document.createTextNode(CO[co])]));
-        head.appendChild(h('p', { class: 'count', text: plural(Mx.n, 'device', 'devices') + (co === 'c' ? ' first met from ' + cWhen + ' on.' : ' first met from ' + sWhen + ' up to ' + cWhen + '.') }));
+      // MODEL D BESIDE MODEL C AND MODEL B: each cohort's own ladder, a column each, a level's three rows on one line
+      var cols = COS.map(function (co) {
+        var Mx = MX[co], cells = [], head = h('div', { class: 'head', 'data-co': co });
+        head.appendChild(h('h2', null, [h('span', { class: 'dot' + CLS[co] }), document.createTextNode(CO[co])]));
+        head.appendChild(h('p', { class: 'count', text: plural(Mx.n, 'device', 'devices') + SAID[co] }));
         if (Mx.n) { head.appendChild(h('p', { class: 'count ver', text: 'Game versions they first opened: ' + verWords(Mx.cv) + '.' })); head.appendChild(kpisOf(Mx, CO[co])); }
         else head.appendChild(h('div', { class: 'empty', text: 'No ' + CO[co] + ' device' + (day ? ' was first met on ' + dayName(day) + '.' : ' yet.') }));
         cells.push(head);
         if (Mx.n) { cells.push(openRow('div', Mx.n)); shownOf(Mx).forEach(function (R) { cells.push(levelRow('div', Mx, R, co)); }); }
         return { co: co, cells: cells };
       });
-      var rowsN = Math.max(cols[0].cells.length, cols[1].cells.length), grid = h('div', { class: 'duo', id: 'ladders', style: 'grid-template-rows:repeat(' + rowsN + ',auto)' });
-      cols.forEach(function (c) { for (var i = 0; i < rowsN; i++) grid.appendChild(h('div', { class: 'cell' + (c.co === 'c' ? ' cc' : '') + (i === 0 ? ' first' : '') + (i === rowsN - 1 ? ' last' : ''), 'data-col': c.co }, [c.cells[i] || null])); });
-      // at a glance: the first five levels, the two models in two columns (the whole answer on one phone screen)
+      var rowsN = Math.max.apply(null, cols.map(function (c) { return c.cells.length; })), grid = h('div', { class: 'duo', id: 'ladders', style: 'grid-template-rows:repeat(' + rowsN + ',auto)' });
+      cols.forEach(function (c) { for (var i = 0; i < rowsN; i++) grid.appendChild(h('div', { class: 'cell' + CLS[c.co] + (i === 0 ? ' first' : '') + (i === rowsN - 1 ? ' last' : ''), 'data-col': c.co }, [c.cells[i] || null])); });
+      // at a glance: the first five levels, the three models in three columns (the whole answer on one phone screen)
       var wonAt = function (Mx, k) { var w = 0; Mx.devs.forEach(function (d) { if (d.camp >= k) w++; }); return h('td', { text: Mx.n ? w + ' (' + pct(w, Mx.n) + ')' : '' }); };
-      var gb = h('tbody', null, [h('tr', null, [h('td', { text: 'Devices' }), h('td', { text: String(MC.n) }), h('td', { text: String(MB.n) })])]);
-      for (var k = 1; k <= 5; k++) gb.appendChild(h('tr', null, [h('td', { text: 'Won Level ' + k }), wonAt(MC, k), wonAt(MB, k)]));
+      var gb = h('tbody', null, [h('tr', null, [h('td', { text: 'Devices' })].concat(COS.map(function (co) { return h('td', { text: String(MX[co].n) }); })))]);
+      for (var k = 1; k <= 5; k++) gb.appendChild(h('tr', null, [h('td', { text: 'Won Level ' + k })].concat(COS.map(function (co) { return wonAt(MX[co], k); }))));
       app.appendChild(h('div', { class: 'card glance' }, [h('h2', { text: 'At a glance' }), h('p', { class: 'count', text: 'The first five levels: the devices that won each one so far, and their share of that model\'s devices.' }),
-        h('table', { id: 'glance' }, [h('thead', null, [h('tr', null, [h('th', { text: '' }), h('th', null, [h('span', { class: 'dot cc' }), document.createTextNode('Model C')]), h('th', null, [h('span', { class: 'dot' }), document.createTextNode('Model B')])])]), gb])]));
+        h('div', { class: 'scroll' }, [h('table', { id: 'glance' }, [h('thead', null, [h('tr', null, [h('th', { text: '' })].concat(COS.map(function (co) { return h('th', null, [h('span', { class: 'dot' + CLS[co] }), document.createTextNode(CO[co])]); })))]), gb])])]));
       app.appendChild(h('div', { class: 'lede' }, [h('h2', { text: 'Where they stop' }), h('p', { class: 'count', text: 'Each bar: the devices that won that level, as a share of that model\'s devices. Under it: the devices that got to the level and did not win it. Tap a level to see those devices below.' })]));
       app.appendChild(grid);
-      var mbD = more(Math.max(MC.L.length, MB.L.length)); if (mbD) app.appendChild(h('p', null, [mbD]));
+      var mbD = more(Math.max.apply(null, COS.map(function (co) { return MX[co].L.length; }))); if (mbD) app.appendChild(h('p', null, [mbD]));
       app.appendChild(h('div', { class: 'lede' }, [h('h2', { text: 'What happened on each level' }), h('p', { class: 'count', text: TABLE_NOTE })]));
-      app.appendChild(h('div', { class: 'pair', id: 'tables' }, cols.map(function (c) { var Mx = c.co === 'c' ? MC : MB; return h('div', { class: 'card', 'data-co': c.co }, [h('h2', null, [h('span', { class: 'dot' + (c.co === 'c' ? ' cc' : '') }), document.createTextNode(CO[c.co])]), Mx.n ? tableOf(Mx) : h('div', { class: 'empty', text: 'No device in this view.' })]); })));
+      app.appendChild(h('div', { class: 'pair', id: 'tables' }, cols.map(function (c) { var Mx = MX[c.co]; return h('div', { class: 'card', 'data-co': c.co }, [h('h2', null, [h('span', { class: 'dot' + CLS[c.co] }), document.createTextNode(CO[c.co])]), Mx.n ? tableOf(Mx) : h('div', { class: 'empty', text: 'No ' + CO[c.co] + ' device' + (day ? ' was first met on ' + dayName(day) + '.' : ' yet.') })]); })));
     } else {
       app.appendChild(kpisOf(M, GROUP[grp]));
       // the ladder
-      var card = h('div', { class: 'card' + (grp === 'c' ? ' cc' : ''), id: 'ladder' });
+      var card = h('div', { class: 'card' + (CLS[grp] || ''), id: 'ladder' });
       card.appendChild(h('h2', { text: 'Where they stop' }));
       card.appendChild(h('p', { class: 'count', text: 'Each bar: the devices that won that level. Under it: the devices that got to the level and did not win it. Tap a level to see those devices below.' }));
-      if (grp === 'c' || grp === 'b') card.appendChild(h('p', { class: 'count ver', text: 'Game versions they first opened: ' + verWords(M.cv) + '.' }));
+      if (CO[grp]) card.appendChild(h('p', { class: 'count ver', text: 'Game versions they first opened: ' + verWords(M.cv) + '.' }));
       var ol = h('ol', { class: 'funnel' });
       ol.appendChild(openRow('li', M.n));
       shownOf(M).forEach(function (R) { ol.appendChild(levelRow('li', M, R, '')); });
@@ -360,10 +364,10 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
 
     // each device's journey
     var jc = h('div', { class: 'card', id: 'journeys' });
-    var pool = duo ? MC.devs.concat(MB.devs) : M.devs, order = { c: 0, b: 1, '': 2 };
+    var pool = duo ? MX.d.devs.concat(MX.c.devs, MX.b.devs) : M.devs, order = { d: 0, c: 1, b: 2, '': 3 };
     var list = pool.filter(function (d) { return !pick || ((!pick.co || coOf(d) === pick.co) && d.camp === pick.lv - 1); }).sort(function (a, b) { return (duo ? order[coOf(a)] - order[coOf(b)] : 0) || a.camp - b.camp || a.first - b.first; });
     jc.appendChild(h('h2', { text: pick ? 'The ' + plural(list.length, 'device', 'devices') + ' that stopped at Level ' + pick.lv + (pick.co ? ' on ' + CO[pick.co] : '') : "Each device's journey" }));
-    jc.appendChild(h('p', { class: 'count', text: 'One row a device, its battles in the order it played them, from the lowest level reached to the highest' + (duo ? ', Model C first' : '') + '. No name and no id is shown.' }));
+    jc.appendChild(h('p', { class: 'count', text: 'One row a device, its battles in the order it played them, from the lowest level reached to the highest' + (duo ? ', the newest model first' : '') + '. No name and no id is shown.' }));
     if (pick) { var cb = h('button', { type: 'button', class: 'more', text: 'Show every device' }); cb.onclick = function () { pick = null; allDev = false; render(); }; jc.appendChild(h('p', null, [cb])); }
     jc.appendChild(h('div', { class: 'legend' }, [
       h('span', { class: 'chip camp w' }, [h('span', { class: 'g', text: GLYPH.w }), document.createTextNode('L3'), h('small', { text: '1:20' })]), h('span', { text: 'won Level 3 in 1:20' }),
@@ -378,13 +382,14 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; } ul.plain li { margin: 0 0 6px;
     var nc = h('div', { class: 'card' });
     nc.appendChild(h('h2', { text: 'How to read it' }));
     nc.appendChild(h('ul', { class: 'plain' }, [
-      h('li', { text: 'Model C = devices first met from ' + cWhen + ' on: the last of that night\'s game updates went out then. Model B = devices first met from the swap (' + sWhen + ') up to that moment. A Model C save carries the same stamp as a Model B save, so only the clock tells them apart: the moment HQ first met the device.' }),
-      h('li', { text: 'The days are days on Eastern time, by the moment HQ first met the device. The day Model C went out is split at that moment.' }),
-      h('li', { text: 'Model C\'s devices are new and may still climb; Model B\'s have had more days. Set a day beside a day before reading much into a gap, and look at the game version each device first opened.' }),
+      h('li', { text: 'Model D = devices first met from ' + dWhen + ' on: the game update that changed campaign level 4 (v40.71: a smaller first wave, three rocks off the field) went out to the website then. Model C = devices first met from ' + cWhen + ' (the last game update of that night) up to Model D\'s moment. Model B = devices first met from the swap (' + sWhen + ') up to Model C\'s moment. All three carry one stamp in the save, so only the clock tells them apart: the moment HQ first met the device.' }),
+      h('li', { text: 'The store apps take a game update some minutes after the website does. A device first met in that gap counts for the new model by the clock while it still opened the game of before: the line of game versions under each model shows it.' }),
+      h('li', { text: 'The days are days on Eastern time, by the moment HQ first met the device. A day a model went out is split at that moment.' }),
+      h('li', { text: 'A newer model\'s devices are new and may still climb; an older model\'s have had more days. Set a day beside a day before reading much into a gap, and look at the game version each device first opened.' }),
       h('li', { text: 'A device "stopped at Level 4" when it won Level 3 and has not won Level 4. It may have tried Level 4 and lost, left the battle, or never started it. A device seen today or yesterday may still come back and move on.' }),
       h('li', { text: '"Won Level 5" here is the step the before-and-after page calls "Reached Level 5": the same devices.' }),
       h('li', { text: 'The level a device has won is HQ\'s own count for it. The tries, losses and times are the battles the game reported, so a device on an old game version shows its wins and few tries.' }),
-      h('li', { text: 'After the swap = every device first met after it whose save rolled the new first minutes (the film, then campaign level 1): Model B and Model C together. Before the swap = every device first met before it. Everyone = both, and the few after the swap with no stamp.' }),
+      h('li', { text: 'After the swap = every device first met after it whose save rolled the new first minutes (the film, then campaign level 1): Model B, Model C and Model D together. Before the swap = every device first met before it. Everyone = both, and the few after the swap with no stamp.' }),
       h('li', { text: 'With fewer than about 20 devices in a group, each line is a count, not yet a pattern.' })
     ]));
     app.appendChild(nc);
