@@ -10,9 +10,6 @@
   /var/lib/gvt-export/key-pass; HQ's keyed door, which answers any page). Nothing secret is in this file. Once the key opens the file, the key's link is kept
   in this browser under the War Room's own name (the same name Skylar's page reads at its start), and Skylar's newest page is fetched from his site and written
   here in place: it then connects by itself. "Forget the link" on its Real data page brings this password page back.
-  CARD-WRL (Wyatt 12/28/2026: "Make it as easy as possible for him to login"): A GUEST'S ONE-TAP LINK, https://playgvt.net/warroom/#k=<the guest's own key>.
-  The part after the # never travels to a server. This page takes the key out of the address at once, asks HQ whether it opens the file, and if it does keeps
-  its link exactly as a typed password's is kept: the guest is in, and stays in on that browser. A key HQ does not know brings the password page.
   The source of record: ~/gvt/design/war-room-export-1124/kit/site/warroom/index.html.
 -->
 <style>
@@ -85,26 +82,13 @@
       .then(function () { var b = $('go'); if (b) b.disabled = false; });
   });
   if (!(window.crypto && crypto.subtle && window.TextEncoder && window.fetch)) { gate('This browser is too old for the War Room.'); return; }
-  function fromSaved() {
-    var s = saved();
-    if (s.indexOf(DOOR) === 0) {
-      check(s).then(function (st) {
-        if (st === 200) return open();
-        if (st === 403) { keep(''); gate('The password has changed. Enter it again.'); } else gate(st === 429 ? 'Too many tries. Wait a minute, then try again.' : '');
-      }).catch(function () { gate('HQ did not answer. Check the connection and try again.'); });
-    } else gate('');
-  }
-  // CARD-WRL: a guest's one-tap link carries the guest's own key after the #
-  var tap = /^#k=([0-9a-f]{64})$/.exec(location.hash || '');
-  if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-  if (tap) {
-    var link = DOOR + tap[1];
-    check(link).then(function (st) {
-      if (st === 200) { keep(link); return open(); }
-      if (st === 403) return saved() ? fromSaved() : gate('That link no longer opens the War Room. Enter the password.');
-      gate(st === 429 ? 'Too many tries. Wait a minute, then tap the link again.' : 'HQ did not answer (' + st + '). Tap the link again in a minute.');
-    }).catch(function () { gate('HQ did not answer. Check the connection and tap the link again.'); });
-  } else fromSaved();
+  var s = saved();
+  if (s.indexOf(DOOR) === 0) {
+    check(s).then(function (st) {
+      if (st === 200) return open();
+      if (st === 403) { keep(''); gate('The password has changed. Enter it again.'); } else gate(st === 429 ? 'Too many tries. Wait a minute, then try again.' : '');
+    }).catch(function () { gate('HQ did not answer. Check the connection and try again.'); });
+  } else gate('');
 })();
 </script>
 </body></html>
