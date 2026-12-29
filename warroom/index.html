@@ -56,6 +56,31 @@
   function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
   function keyOf(pw) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode('gvt-war-room|' + pw)).then(hex); }
   function check(link) { return fetch(link, { method: 'HEAD', cache: 'no-store' }).then(function (r) { return r.status; }); }
+  // runs inside Skylar's page, after his own script (see open, CARD-WRD); it reads nothing of this page
+  function names() {
+    try {
+      var G = window.GVT, C = G && G.CAT, K = G && G.check;
+      if (!C || !C.raid || !C.park || !C.RAIDS || !C.PARKS || !K || typeof K.run !== 'function') return;
+      var KNOWN = { raid: { ddr: { label: 'The Dark Dragon Raid', boss: 'The Dark Dragon' } }, park: {} };
+      var add = function (kind, list, key) {
+        if (typeof key !== 'string' || !key || Object.prototype.hasOwnProperty.call(C[kind], key)) return;
+        var k = KNOWN[kind][key] || {}, row = { key: key, label: k.label || key, seasonal: true };
+        if (kind === 'raid') row.boss = k.boss || key;
+        C[kind][key] = row; list.push(row);
+      };
+      var run = K.run;
+      K.run = function (obj) {
+        try {
+          ((obj && obj.sessions) || []).forEach(function (s) { ((s && s.b) || []).forEach(function (b) {
+            if (!b) return;
+            if (b.k === 'raid' || b.k === 'partyraid') add('raid', C.RAIDS, b.sub);
+            if (b.k === 'park') add('park', C.PARKS, b.sub);
+          }); });
+        } catch (e) {}
+        return run.apply(this, arguments);
+      };
+    } catch (e) {}
+  }
   function open() {
     var g = $('gate'), w = $('wait'); if (g) g.hidden = true; if (w) w.hidden = false;
     return fetch(PAGE, { cache: 'no-store' }).then(function (r) {
@@ -65,6 +90,11 @@
       if (!/<title>GVT War Room<\/title>/.test(html)) throw new Error('not the War Room');
       // its sample file is a relative link: point it at Skylar's site, where it lives
       html = html.split("'gvt-player-export-v1.sample.json'").join("'" + PAGE + "gvt-player-export-v1.sample.json'");
+      // CARD-WRD (12/29/2026): a raid or a park the game sends before Skylar's page has a name for it (the Dark Dragon Raid, 'ddr', first fought
+      // 12/29) made his page refuse HQ's whole file and stay on its example players. Before his check reads a file, every raid and park in it that
+      // his list lacks is added to his list under the name below, or under its own key. A name his list has is never touched.
+      var at = html.lastIndexOf('</body>');
+      if (at >= 0) html = html.slice(0, at) + '<script>(' + String(names) + ')();<\/script>' + html.slice(at);
       document.open(); document.write(html); document.close();
     }).catch(function () { gate('Could not load the War Room page from Skylar’s site. Try again in a minute.'); });
   }
